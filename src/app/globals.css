@@ -1,8 +1,56 @@
 @import "tailwindcss";
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes neon-glow {
+  0%,
+  100% {
+    text-shadow: 0 0 5px #f75c09, 0 0 10px #ff9d53, 0 0 20px #ffe5d3;
+  }
+  50% {
+    text-shadow: 0 0 10px #f75c09, 0 0 10px #ff9d53, 0 0 30px #ffe5d3;
+  }
+}
+
+.glow-text {
+  animation: neon-glow 5s ease-in-out infinite alternate;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
+}
+
+/* Tambahkan di globals.css */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
 
 @theme inline {
@@ -19,8 +67,21 @@
   }
 }
 
+@font-face {
+  font-family: "Hero";
+  src: url("/fonts/Hero-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+.font-league {
+  font-family: "LeagueSpartan", sans-serif;
+}
+
 body {
+  font-family: "Hero", "LeagueSpartan";
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  max-width: 100%;
 }
