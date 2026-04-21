@@ -75,15 +75,30 @@ export default function Footer() {
           <div className="text-xl text-black pt-10">Find Me</div>
         </div>
         <div className="flex justify-center gap-5 text-gray-400">
-          <div className="hover:text-black cursor-pointer active:translate-y-1">
+          <a
+            href="https://www.instagram.com/mhadityaps/?hl=en"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-black cursor-pointer active:translate-y-1"
+          >
             Instagram
-          </div>
-          <div className="hover:text-black cursor-pointer active:translate-y-1">
+          </a>
+          <a
+            href="https://github.com/mhadityaps05"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-black cursor-pointer active:translate-y-1"
+          >
             GitHub
-          </div>
-          <div className="hover:text-black cursor-pointer active:translate-y-1">
+          </a>
+          <a
+            href="https://www.linkedin.com/in/muhamad-aditya-pratama-sudirman-a864a532b/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-black cursor-pointer active:translate-y-1"
+          >
             Linkedin
-          </div>
+          </a>
         </div>
       </div>
     </div>

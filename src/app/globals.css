@@ -7,10 +7,16 @@
 @keyframes neon-glow {
   0%,
   100% {
-    text-shadow: 0 0 5px #f75c09, 0 0 10px #ff9d53, 0 0 20px #ffe5d3;
+    text-shadow:
+      0 0 5px #f75c09,
+      0 0 10px #ff9d53,
+      0 0 20px #ffe5d3;
   }
   50% {
-    text-shadow: 0 0 10px #f75c09, 0 0 10px #ff9d53, 0 0 30px #ffe5d3;
+    text-shadow:
+      0 0 10px #f75c09,
+      0 0 10px #ff9d53,
+      0 0 30px #ffe5d3;
   }
 }
 
@@ -72,6 +78,43 @@ html.lenis {
   src: url("/fonts/Hero-Regular.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
+}
+
+@keyframes float1 {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+@keyframes float2 {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+@keyframes float3 {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+.animate-float1 {
+  animation: float1 2.5s ease-in-out infinite;
+}
+.animate-float2 {
+  animation: float2 3s ease-in-out infinite;
+}
+.animate-float3 {
+  animation: float3 2.8s ease-in-out infinite;
 }
 
 .font-league {

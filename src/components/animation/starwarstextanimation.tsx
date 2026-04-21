@@ -20,12 +20,15 @@ export default function StarWarsIntro() {
       start: "top center", // Mulai ketika top container di center viewport
       end: "bottom top",
       onEnter: () => {
-        // Mulai animasi ketika masuk viewport
-        crawlContentRef.current.style.animation = "crawl 60s linear forwards"
+        const el = crawlContentRef.current
+        if (!el) return
+        el.style.animation = "crawl 60s linear forwards"
       },
+
       onLeaveBack: () => {
-        // Reset animasi ketika scroll keluar
-        crawlContentRef.current.style.animation = "none"
+        const el = crawlContentRef.current
+        if (!el) return
+        el.style.animation = ""
       },
     })
 

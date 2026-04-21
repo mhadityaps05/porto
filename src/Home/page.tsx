@@ -3,7 +3,6 @@
 import Bg3D from "@/components/3d model/bg"
 import React from "react"
 import { useEffect, useRef } from "react"
-import "aos/dist/aos.css"
 import gsap from "gsap"
 import { ScrollToPlugin } from "gsap/ScrollToPlugin"
 
@@ -45,11 +44,11 @@ export default function Homepage() {
         opacity: 1,
         duration: 1.2,
         delay: 2,
-      }
+      },
     )
   })
   return (
-    <div className="min-w-s h-400">
+    <div className="min-w-s h-200">
       <div className="flex flex-col items-center justify-between overflow-hidden">
         <img
           className="absolute inset-0 object-cover z-0 m-5 lg:w-800
@@ -92,9 +91,9 @@ export default function Homepage() {
             </div>
             <div className="grid items-center">
               <img
-                src={"/pic.jpg"}
+                src={"/pic.jpeg"}
                 alt="pic"
-                className="lg:w-30 lg:h-50 w-60 h-55 rounded-4xl border-1 border-gray-400/10"
+                className="lg:w-40 w-full rounded-4xl border-1 border-gray-400/10"
               />
             </div>
           </div>

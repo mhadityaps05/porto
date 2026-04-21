@@ -1,189 +1,157 @@
 "use client"
-import StarWarsCrawl from "@/components/animation/starwarstextanimation"
-import React, { useEffect, useRef } from "react"
-import { gsap } from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-
-// Register ScrollTrigger plugin
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger)
-}
-
+import gsap from "gsap"
+import { useEffect, useRef } from "react"
+import { ScrollToPlugin } from "gsap/ScrollToPlugin"
 export default function Aboutme() {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const animationRef = useRef<HTMLDivElement>(null)
-  const hasAnimatedRef = useRef(false)
-
-  // Create stars with different properties
-  const stars = Array.from({ length: 150 }).map((_, i) => {
-    const size = Math.random() * 3 + 1
-    const animationType =
-      Math.random() > 0.7
-        ? "twinkle-fast"
-        : Math.random() > 0.5
-        ? "twinkle-slow"
-        : "twinkle"
-
-    return {
-      id: i,
-      top: Math.random() * 100,
-      left: Math.random() * 100,
-      size,
-      animation: animationType,
-      delay: Math.random() * 5,
-      opacity: Math.random() * 0.8 + 0.2,
-    }
-  })
+  const sectionRef = useRef(null)
+  const titleRef = useRef(null)
 
   useEffect(() => {
-    if (
-      !containerRef.current ||
-      !animationRef.current ||
-      hasAnimatedRef.current
+    // Title animation
+    gsap.fromTo(
+      titleRef.current,
+      {
+        opacity: 0,
+        y: -50,
+      },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: titleRef.current,
+          start: "top 80%",
+          end: "bottom 60%",
+          toggleActions: "play none none reverse",
+        },
+      },
     )
-      return
 
-    const ctx = gsap.context(() => {
-      // Setup ScrollTrigger untuk mendeteksi ketika section aboutme masuk viewport
-      ScrollTrigger.create({
-        trigger: containerRef.current,
-        start: "top 80%", // Mulai ketika 80% dari top section terlihat
-        end: "bottom 20%",
-        onEnter: () => {
-          if (!hasAnimatedRef.current) {
-            hasAnimatedRef.current = true
-
-            // Trigger animasi StarWarsCrawl
-            gsap.to(animationRef.current, {
-              opacity: 1,
-              duration: 1,
-              onStart: () => {
-                // Jika StarWarsCrawl komponen memiliki method untuk memulai animasi
-                if ((animationRef.current as any)?.startAnimation) {
-                  ;(animationRef.current as any).startAnimation()
-                }
-              },
-            })
-          }
+    // Cards animation with ease-out for each card
+    const cards = document.querySelectorAll(".about-card")
+    cards.forEach((card, index) => {
+      // Animate the card container
+      gsap.fromTo(
+        card,
+        {
+          opacity: 0,
+          x: index % 2 === 0 ? -80 : 80,
+          scale: 0.95,
         },
-        onEnterBack: () => {
-          if (!hasAnimatedRef.current) {
-            hasAnimatedRef.current = true
-
-            gsap.to(animationRef.current, {
-              opacity: 1,
-              duration: 1,
-              onStart: () => {
-                if ((animationRef.current as any)?.startAnimation) {
-                  ;(animationRef.current as any).startAnimation()
-                }
-              },
-            })
-          }
+        {
+          opacity: 1,
+          x: 0,
+          scale: 1,
+          duration: 0.7,
+          delay: index * 0.15,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 85%",
+            end: "bottom 65%",
+            toggleActions: "play none none reverse",
+          },
         },
+      )
+
+      // Animate the text inside each card with ease-out
+      const textElement = card.querySelector(".card-text")
+      gsap.fromTo(
+        textElement,
+        {
+          opacity: 0,
+          y: 30,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          delay: index * 0.15 + 0.2,
+          ease: "back.out(0.8)",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 85%",
+            end: "bottom 65%",
+            toggleActions: "play none none reverse",
+          },
+        },
+      )
+    })
+
+    // Icons floating animation
+    const icons = document.querySelectorAll(
+      ".animate-float1, .animate-float2, .animate-float3",
+    )
+    icons.forEach((icon, i) => {
+      gsap.to(icon, {
+        y: -15,
+        duration: 2.5,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+        delay: i * 0.5,
       })
+    })
 
-      // Set initial state - sembunyikan animasi sampai trigger
-      gsap.set(animationRef.current, { opacity: 0 })
-    }, containerRef)
-
-    return () => ctx.revert()
+    return () => {
+      ScrollTrigger.getAll().forEach((trigger) => trigger.kill())
+    }
   }, [])
-
   return (
-    <div
-      ref={containerRef}
-      id="about"
-      className="min-h-screen flex justify-center relative overflow-hidden bg-black"
-    >
-      {/* Enhanced Starry Background */}
-      <div className="absolute inset-0 z-0">
-        {stars.map((star) => (
-          <div
-            key={star.id}
-            className={`absolute rounded-full bg-white ${star.animation}`}
-            style={{
-              top: `${star.top}%`,
-              left: `${star.left}%`,
-              width: `${star.size}px`,
-              height: `${star.size}px`,
-              animationDelay: `${star.delay}s`,
-              opacity: star.opacity,
-            }}
-          ></div>
-        ))}
-
-        {/* Some larger "special" stars */}
-        {Array.from({ length: 10 }).map((_, i) => (
-          <div
-            key={`large-${i}`}
-            className="absolute rounded-full bg-yellow-200 animate-twinkle-slow"
-            style={{
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
-              width: "4px",
-              height: "4px",
-              animationDelay: `${Math.random() * 4}s`,
-              opacity: Math.random() * 0.6 + 0.4,
-            }}
-          />
-        ))}
+    <div className="bg-black min-w-s h-300 " id="about">
+      <div className="relative">
+        <div className="absolute z-0 mt-100 lg:pl-50 animate-float1">
+          <img src={"/figma.png"} className="w-20" />
+        </div>
+        <div className="absolute z-0 mt-170 pl-50 animate-float2">
+          <img src={"/vs.png"} className="w-20" />
+        </div>
+        <div className="absolute z-0 mt-150 pl-50 flex end-50 animate-float3">
+          <img src={"/music.png"} className="w-20" />
+        </div>
       </div>
 
-      <div ref={animationRef}>
-        <StarWarsCrawl />
+      <div className="flex justify-center text-6xl font-bold">About me</div>
+      <div className=" mt-10">
+        <div className="grid text-justify justify-center gap-5">
+          <div className="about-card w-150 p-5 rounded-xl backdrop-blur-lg bg-white/0 border border-blue-300/20 md:max-w-2xl mx-auto max-w-md">
+            <p className="card-text">
+              I am a Computer Science professional focused on building modern,
+              user-friendly digital products with a strong emphasis on UI/UX and
+              frontend development. I specialize in creating clean, responsive,
+              and intuitive interfaces that deliver seamless user experiences
+              across web and mobile platforms.
+            </p>
+          </div>
+          <div className="about-card w-150 p-5 rounded-xl  backdrop-blur-lg bg-white/0 border border-blue-300/20 md:max-w-2xl mx-auto max-w-md ">
+            <p className="card-text">
+              With solid experience in technologies such as Kotlin, JavaScript,
+              Next.js, and Tailwind CSS, I bring designs to life with precision
+              and performance in mind. I pay close attention to detail in
+              layout, interaction, and usability, ensuring every product is not
+              only visually appealing but also easy to use.
+            </p>
+          </div>
+          <div className="about-card w-150 p-5 rounded-xl backdrop-blur-lg bg-white/0 border border-blue-300/20 md:max-w-2xl mx-auto max-w-md ">
+            <p className="card-text">
+              In addition to frontend expertise, I have experience working with
+              backend systems using tools like Supabase and Django REST
+              Framework. This allows me to develop complete, end-to-end
+              solutions, including authentication systems, API integrations, and
+              data-driven features.
+            </p>
+          </div>
+          <div className="about-card w-150 p-5 rounded-xl backdrop-blur-lg bg-white/0 border border-blue-300/20 md:max-w-2xl mx-auto max-w-md overflow-hidden">
+            <p className="card-text md:flex ">
+              I am passionate about modern innovation and continuously explore
+              new tools, design trends, and technologies to create impactful and
+              scalable applications. My goal is to build products that are
+              efficient, visually engaging, and centered around real user needs.
+            </p>
+          </div>
+        </div>
       </div>
-
-      {/* Tambahkan style untuk animasi bintang */}
-      <style jsx>{`
-        @keyframes twinkle {
-          0%,
-          100% {
-            opacity: 0.2;
-            transform: scale(1);
-          }
-          50% {
-            opacity: 1;
-            transform: scale(1.1);
-          }
-        }
-
-        @keyframes twinkle-slow {
-          0%,
-          100% {
-            opacity: 0.3;
-            transform: scale(1);
-          }
-          50% {
-            opacity: 0.8;
-            transform: scale(1.05);
-          }
-        }
-
-        @keyframes twinkle-fast {
-          0%,
-          100% {
-            opacity: 0.1;
-            transform: scale(1);
-          }
-          50% {
-            opacity: 0.9;
-            transform: scale(1.2);
-          }
-        }
-
-        .twinkle {
-          animation: twinkle 3s ease-in-out infinite;
-        }
-
-        .twinkle-slow {
-          animation: twinkle-slow 5s ease-in-out infinite;
-        }
-
-        .twinkle-fast {
-          animation: twinkle-fast 1.5s ease-in-out infinite;
-        }
-      `}</style>
     </div>
   )
 }

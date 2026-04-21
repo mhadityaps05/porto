@@ -24,122 +24,143 @@ export default function Skill() {
     )
       return
 
-    const exp = gsap.timeline({
-      scrollTrigger: {
-        trigger: experienceRef.current,
-        start: "top top",
-        end: "+=4000",
-        scrub: true,
-        pin: experienceRef.current,
-      },
-    })
+    const ctx = gsap.context(() => {
+      const exp = gsap.timeline({
+        scrollTrigger: {
+          trigger: experienceRef.current,
+          start: "top top",
+          end: "+=4000",
+          scrub: 1,
+          pin: true,
+        },
+      })
 
-    // Zoom text
-    exp.to(skillTextRef.current, {
-      scale: 25,
-      ease: "power2.in",
-      transformOrigin: "center center",
-      duration: 2.5,
-    })
-
-    // White overlay scale X
-    exp.fromTo(
-      whiteOverlayRef.current,
-      { scaleX: 0 },
-      {
-        scaleX: 1,
-        ease: "power2.inOut",
-        duration: 2,
-      },
-      "-=1" // Mulai 1 detik sebelum zoom selesai
-    )
-
-    // Text fade out
-    exp.to(
-      skillTextRef.current,
-      {
-        opacity: 0,
-        duration: 1,
+      // Zoom text
+      exp.to(skillTextRef.current, {
+        scale: 25,
         ease: "power2.in",
-      },
-      "-=1.5"
-    )
+        transformOrigin: "center center",
+        duration: 2.5,
+      })
 
-    // Background menjadi putih
-    exp.to(
-      experienceRef.current,
-      {
-        backgroundColor: "#ffffff",
-        duration: 1.5,
-      },
-      "-=2"
-    )
+      // White overlay scale X
+      exp.fromTo(
+        whiteOverlayRef.current,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: "power2.inOut",
+          duration: 2,
+        },
+        "-=1",
+      )
+
+      // Text fade out
+      exp.to(
+        skillTextRef.current,
+        {
+          opacity: 0,
+          duration: 1,
+          ease: "power2.in",
+        },
+        "-=1.5",
+      )
+
+      // Background becomes white
+      exp.to(
+        experienceRef.current,
+        {
+          backgroundColor: "#FFFFFF",
+          duration: 1.5,
+        },
+        "-=2",
+      )
+    })
+
+    return () => ctx.revert() // Cleanup
   }, [])
 
   useEffect(() => {
     if (!containerRef.current) return
 
-    gsap.from(cardRef.current, {
-      opacity: 0,
-      y: 30,
-      ease: "power3.inout",
-    })
-
-    // Animasi untuk semua bars
-    barRefs.current.forEach((bar) => {
-      if (!bar) return
-
-      gsap.fromTo(
-        bar,
-        {
-          scaleX: 0,
-          transformOrigin: "left center",
+    const ctx = gsap.context(() => {
+      // Card entrance animation
+      gsap.from(cardRef.current, {
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top 80%",
+          toggleActions: "play none none reverse",
         },
-        {
-          scaleX: 1,
-          duration: 1.5,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "top 70%",
-            toggleActions: "play none none reverse",
+      })
+
+      // Bar animations
+      barRefs.current.forEach((bar) => {
+        if (!bar) return
+
+        gsap.fromTo(
+          bar,
+          {
+            scaleX: 0,
+            transformOrigin: "left center",
           },
-        }
-      )
+          {
+            scaleX: 1,
+            duration: 1.2,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: "top 70%",
+              toggleActions: "play none none reverse",
+            },
+          },
+        )
+      })
     })
+
+    return () => ctx.revert()
   }, [])
 
   const addToRefs = (el: HTMLDivElement | null, index: number) => {
-    if (el && !barRefs.current.includes(el)) {
+    if (el) {
       barRefs.current[index] = el
     }
   }
 
   const skills = [
-    { name: "Html + CSS + Java", percentage: 95 },
+    { name: "HTML + CSS + JavaScript", percentage: 95 },
     { name: "Swift", percentage: 80 },
     { name: "Flutter", percentage: 90 },
     { name: "JavaScript", percentage: 95 },
+    { name: "UI/UX Design", percentage: 98 },
   ]
 
   return (
     <>
       <div
         ref={experienceRef}
-        className="experience relative w-full h-screen bg-black z-10 overflow-hidden"
+        className="experience relative w-full h-screen bg-black overflow-hidden"
       >
-        {/* White Overlay - langsung putih */}
+        {/* White Overlay */}
         <div
           ref={whiteOverlayRef}
-          className="absolute top-0 left-0 bg-white w-full h-full z-20 pointer-events-none transform origin-left scale-x-0"
+          className="absolute top-0 left-0 bg-white w-full h-full pointer-events-none transform origin-left scale-x-0"
+          style={{ zIndex: 20 }}
         />
 
-        <div className="experience-middle-container w-full h-screen flex justify-center items-center relative z-30">
+        <div
+          className="experience-middle-container w-full h-screen flex justify-center items-center relative"
+          style={{ zIndex: 30 }}
+        >
           <h1
             ref={skillTextRef}
-            className="text-7xl md:text-9xl font-black text-white transform scale-100"
+            className="text-7xl md:text-9xl font-black text-white"
             style={{
               transformOrigin: "center center",
+              transform: "scale(1)",
             }}
           >
             SKILL
@@ -148,30 +169,33 @@ export default function Skill() {
       </div>
 
       <section
-        className="h-screen lg:w-full bg-white text-black flex justify-center items-center"
+        className="min-h-screen lg:w-full bg-white text-black flex justify-center items-center py-16 px-4"
         ref={containerRef}
       >
-        <div ref={cardRef}>
-          <div className="border-5 border-black w-100 lg:w-175 h-100 rounded-4xl grid gap-0 py-10 px-5 shadow-2xl">
+        <div ref={cardRef} className="w-full max-w-4xl">
+          <div className="border-2 border-blue-300/30 rounded-4xl grid gap-0 py-10 px-5 md:px-10 shadow-2xl bg-white backdrop-blur-lg">
             {skills.map((skill, index) => (
               <div
                 key={skill.name}
-                className="flex justify-between items-center"
+                className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 last:mb-0"
               >
-                <div className="flex-1">
-                  <p>{skill.name}</p>
-                  <div className="border-2 lg:w-150 h-5 flex items-center align-middle pl-1">
+                <div className="flex-1 w-full">
+                  <p className="font-medium text-gray-700">{skill.name}</p>
+                  <div className="border border-blue-300/30 w-full h-5 flex items-center rounded-full overflow-hidden mt-2">
                     <div
                       ref={(el) => addToRefs(el, index)}
-                      className="bg-black h-3 transform scale-x-0"
+                      className="bg-black h-5 rounded-full"
                       style={{
                         width: `${skill.percentage}%`,
                         transformOrigin: "left center",
+                        transform: "scaleX(0)",
                       }}
                     />
                   </div>
                 </div>
-                <div>{skill.percentage}%</div>
+                <div className="ml-0 sm:ml-4 mt-1 sm:mt-0 font-semibold text-black">
+                  {skill.percentage}%
+                </div>
               </div>
             ))}
           </div>
