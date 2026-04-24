@@ -99,23 +99,23 @@ export default function Aboutme() {
     }
   }, [])
   return (
-    <div className="bg-black min-w-s h-300 " id="about">
-      <div className="relative">
-        <div className="absolute z-0 mt-100 lg:pl-50 animate-float1">
-          <img src={"/figma.png"} className="w-20" />
+    <div className="bg-black w-full min-h-screen relative py-20" id="about">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute z-0 top-[20%] left-[10%] lg:left-[20%] animate-float1 opacity-30 md:opacity-100">
+          <img src={"/figma.png"} className="w-12 md:w-20" alt="Figma" />
         </div>
-        <div className="absolute z-0 mt-170 pl-50 animate-float2">
-          <img src={"/vs.png"} className="w-20" />
+        <div className="absolute z-0 top-[50%] right-[10%] lg:right-[20%] animate-float2 opacity-30 md:opacity-100">
+          <img src={"/vs.png"} className="w-12 md:w-20" alt="VS Code" />
         </div>
-        <div className="absolute z-0 mt-150 pl-50 flex end-50 animate-float3">
-          <img src={"/music.png"} className="w-20" />
+        <div className="absolute z-0 bottom-[20%] left-[50%] animate-float3 opacity-30 md:opacity-100">
+          <img src={"/music.png"} className="w-12 md:w-20" alt="Music" />
         </div>
       </div>
 
-      <div className="flex justify-center text-6xl font-bold">About me</div>
-      <div className=" mt-10">
-        <div className="grid text-justify justify-center gap-5">
-          <div className="about-card w-150 p-5 rounded-xl backdrop-blur-lg bg-white/0 border border-blue-300/20 md:max-w-2xl mx-auto max-w-md">
+      <div className="flex justify-center text-4xl sm:text-5xl md:text-6xl font-bold text-white relative z-10">About me</div>
+      <div className="container mx-auto px-4 sm:px-6 md:px-8 mt-10 w-full max-w-5xl relative z-10">
+        <div className="flex flex-col items-center justify-center gap-4 sm:gap-5 md:gap-6 max-w-4xl mx-auto">
+          <div className="about-card w-full p-4 sm:p-5 md:p-6 rounded-xl backdrop-blur-lg bg-white/0 border border-blue-300/20 ">
             <p className="card-text">
               I am a Computer Science professional focused on building modern,
               user-friendly digital products with a strong emphasis on UI/UX and
@@ -124,7 +124,7 @@ export default function Aboutme() {
               across web and mobile platforms.
             </p>
           </div>
-          <div className="about-card w-150 p-5 rounded-xl  backdrop-blur-lg bg-white/0 border border-blue-300/20 md:max-w-2xl mx-auto max-w-md ">
+          <div className="about-card w-full p-4 sm:p-5 md:p-6 rounded-xl  backdrop-blur-lg bg-white/0 border border-blue-300/20 ">
             <p className="card-text">
               With solid experience in technologies such as Kotlin, JavaScript,
               Next.js, and Tailwind CSS, I bring designs to life with precision
@@ -133,7 +133,7 @@ export default function Aboutme() {
               only visually appealing but also easy to use.
             </p>
           </div>
-          <div className="about-card w-150 p-5 rounded-xl backdrop-blur-lg bg-white/0 border border-blue-300/20 md:max-w-2xl mx-auto max-w-md ">
+          <div className="about-card w-full p-4 sm:p-5 md:p-6 rounded-xl backdrop-blur-lg bg-white/0 border border-blue-300/20 ">
             <p className="card-text">
               In addition to frontend expertise, I have experience working with
               backend systems using tools like Supabase and Django REST
@@ -142,8 +142,8 @@ export default function Aboutme() {
               data-driven features.
             </p>
           </div>
-          <div className="about-card w-150 p-5 rounded-xl backdrop-blur-lg bg-white/0 border border-blue-300/20 md:max-w-2xl mx-auto max-w-md overflow-hidden">
-            <p className="card-text md:flex ">
+          <div className="about-card w-full p-4 sm:p-5 md:p-6 rounded-xl backdrop-blur-lg bg-white/0 border border-blue-300/20 ">
+            <p className="card-text">
               I am passionate about modern innovation and continuously explore
               new tools, design trends, and technologies to create impactful and
               scalable applications. My goal is to build products that are
